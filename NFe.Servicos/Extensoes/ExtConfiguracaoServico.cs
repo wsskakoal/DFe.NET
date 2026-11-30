@@ -1,4 +1,4 @@
-﻿using DFe.Classes.Flags;
+using DFe.Classes.Flags;
 using NFe.Classes.Informacoes.Identificacao.Tipos;
 using NFe.Utils;
 using NFe.Utils.Enderecos;
@@ -13,7 +13,7 @@ namespace NFe.Servicos.Extensoes
         /// <returns></returns>
         public static bool UsaSvanNFe4(this ConfiguracaoServico cfgServico, VersaoServico versaoServico)
         {
-            return Enderecador.EstadosQueUsamSvanParaNfe().Contains(cfgServico.cUF)
+            return !cfgServico.UsarSvrsEmitenteSemIE && Enderecador.EstadosQueUsamSvanParaNfe().Contains(cfgServico.cUF)
                    && versaoServico == VersaoServico.Versao400
                    && cfgServico.ModeloDocumento == ModeloDocumento.NFe;
         }
@@ -25,7 +25,7 @@ namespace NFe.Servicos.Extensoes
         /// <returns></returns>
         public static bool UsaSvcanNFe4(this ConfiguracaoServico cfgServico, VersaoServico versaoServico)
         {
-            return Enderecador.EstadosQueUsamSvcAnParaNfe().Contains(cfgServico.cUF)
+            return !cfgServico.UsarSvrsEmitenteSemIE && Enderecador.EstadosQueUsamSvcAnParaNfe().Contains(cfgServico.cUF)
                    && cfgServico.tpEmis == TipoEmissao.teSVCAN
                    && cfgServico.ModeloDocumento == ModeloDocumento.NFe
                    && versaoServico == VersaoServico.Versao400
