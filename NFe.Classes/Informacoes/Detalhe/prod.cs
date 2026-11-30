@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -183,6 +183,21 @@ namespace NFe.Classes.Informacoes.Detalhe
         }
 
         /// <summary>
+        ///     I11b - Valor líquido unitário (NT 2026.008).
+        /// </summary>
+        public decimal? vUnComLiq { get; set; }
+        public bool ShouldSerializevUnComLiq() => vUnComLiq.HasValue;
+
+        private decimal? valorProdutoLiquido;
+        /// <summary>I11c - Valor líquido do produto ou serviço.</summary>
+        public decimal? vProdLiq
+        {
+            get => valorProdutoLiquido.Arredondar(2);
+            set => valorProdutoLiquido = value;
+        }
+        public bool ShouldSerializevProdLiq() => vProdLiq.HasValue;
+
+        /// <summary>
         ///     I12 - GTIN (Global Trade Item Number) do produto, antigo código EAN ou código de barras
         /// </summary>
         public string cEANTrib
@@ -264,6 +279,9 @@ namespace NFe.Classes.Informacoes.Detalhe
         ///     I17c - Indicador de fornecimento de bem móvel usado
         /// </summary>
         public IndBemMovelUsado? indBemMovelUsado { get; set; }
+
+        /// <summary>I17d - Código de atividade do Simples Nacional, com dois dígitos.</summary>
+        public string cAtivSN { get; set; }
         
         /// <summary>
         ///     I18 - Declaração de Importação

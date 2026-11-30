@@ -57,5 +57,8 @@ namespace NFe.Classes.Informacoes.Identificacao
         ///     B34 - Tipo de operação com o ente governamental
         /// </summary>
         public TpOperGov tpOperGov { get; set; }
+
+        [System.Xml.Serialization.XmlElement("refDFeAnt")]
+        public System.Collections.Generic.List<string> refDFeAnt { get; set; }
     }
 }

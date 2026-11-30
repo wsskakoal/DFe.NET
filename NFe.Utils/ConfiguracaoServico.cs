@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -106,6 +106,9 @@ namespace NFe.Utils
         ///     Tempo máximo de espera pela resposta do webservice, em milisegundos
         /// </summary>
         public int TimeOut { get; set; }
+
+        /// <summary>Roteia os serviços da NF-e à SVRS sem alterar a UF do emitente (NT 2026.007).</summary>
+        public bool UsarSvrsEmitenteSemIE { get; set; }
 
         /// <summary>
         ///     Estado de destino do webservice

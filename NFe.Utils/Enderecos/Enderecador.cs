@@ -124,7 +124,7 @@ namespace NFe.Utils.Enderecos
                 Estado.AC,
                 Estado.AL,
                 Estado.AP,
-                Estado.BA, //Somente NFCe. BA tem endereços próprios para NFe. Rev: 09/09/2015
+                Estado.SVRS, Estado.BA, //Somente NFCe. BA tem endereços próprios para NFe. Rev: 09/09/2015
                 Estado.CE, //Somente NFCe. CE tem endereços próprios para NFe.
                 Estado.DF,
                 Estado.ES,
@@ -1822,6 +1822,12 @@ namespace NFe.Utils.Enderecos
             Estado estado = cfgServico.cUF;
             if (!string.IsNullOrWhiteSpace(uf))
                 estado = estado.SiglaParaEstado(uf);
+
+            if (cfgServico.UsarSvrsEmitenteSemIE && cfgServico.ModeloDocumento == ModeloDocumento.NFe &&
+                (servico == ServicoNFe.NFeAutorizacao || servico == ServicoNFe.NFeRetAutorizacao ||
+                 servico == ServicoNFe.NfeConsultaProtocolo || servico == ServicoNFe.NfeStatusServico ||
+                 servico == ServicoNFe.RecepcaoEventoCancelmento || servico == ServicoNFe.RecepcaoEventoCartaCorrecao))
+                estado = Estado.SVRS;
 
             return ObterUrlServico(servico, versaoServico.GetValueOrDefault(), estado, cfgServico.tpAmb, cfgServico.ModeloDocumento, cfgServico.tpEmis);
         }

@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -652,7 +652,11 @@ namespace NFe.Classes.Informacoes.Identificacao.Tipos
         
         [Description("Município")]
         [XmlEnum("4")]
-        Municipio
+        Municipio,
+        [Description("Consórcio Público"), XmlEnum("5")]
+        ConsorcioPublico,
+        [Description("Comitê Gestor do IBS"), XmlEnum("6")]
+        ComiteGestorIBS
     }
     
     /// <summary>
@@ -668,6 +672,10 @@ namespace NFe.Classes.Informacoes.Identificacao.Tipos
         
         [Description("Recebimento do pagamento, conforme fato gerador do IBS/CBS definido no Art. 10 § 2º")]
         [XmlEnum("2")]
-        RecebimentoPagamento
+        RecebimentoPagamento,
+        [Description("Fornecimento com pagamento já realizado"), XmlEnum("3")]
+        FornecimentoComPagamentoRealizado,
+        [Description("Recebimento do pagamento com fornecimento posterior"), XmlEnum("4")]
+        PagamentoComFornecimentoPosterior
     }
 }
