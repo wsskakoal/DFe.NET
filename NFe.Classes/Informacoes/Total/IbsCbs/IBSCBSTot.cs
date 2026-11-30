@@ -72,5 +72,7 @@ namespace NFe.Classes.Informacoes.Total.IbsCbs
         /// </summary>
         [XmlElement("gEstornoCred")]
         public gEstornoCredTotal gEstornoCred { get; set; }
+
+        public gTribSNTotal gTribSN { get; set; }
     }
 }

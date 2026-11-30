@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -45,6 +45,9 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// <summary>
         ///     UB98 - Grupo de informações da Tributação Monofásica Retida Anteriormente.
         /// </summary>
+        public gMonoPadraoCBSAdRem gMonoPadrao { get; set; }
+        public gMonoRetenCBSAdRem gMonoReten { get; set; }
         public gMonoRetCBS gMonoRet { get; set; }
+        public gpBioDiferencaCBS gpBioDiferenca { get; set; }
     }
 }

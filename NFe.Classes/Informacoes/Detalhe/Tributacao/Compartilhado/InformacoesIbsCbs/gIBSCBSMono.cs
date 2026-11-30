@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -70,6 +70,8 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         /// </remarks>
         public gIBSMonoAdRem gIBSMonoAdRem { get; set; }
 
+        public gIBSMonoAdValorem gIBSMonoAdValorem { get; set; }
+
         /// <summary>
         ///     UB95a - Grupo de informações da Tributação Monofásica Ad Rem da CBS.
         /// </summary>
@@ -78,6 +80,8 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
         ///     O grupo legado <see cref="gMonoRet"/> permanece disponível para documentos anteriores.
         /// </remarks>
         public gCBSMonoAdRem gCBSMonoAdRem { get; set; }
+
+        public gCBSMonoAdValorem gCBSMonoAdValorem { get; set; }
         
         /// <summary>
         ///     UB104 - Total de IBS Monofásico

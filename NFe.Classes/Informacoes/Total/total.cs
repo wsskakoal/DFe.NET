@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -38,6 +38,15 @@ namespace NFe.Classes.Informacoes.Total
     public class total
     {
         private decimal? _vNFTot;
+        private decimal? valorProdutoLiquidoTotal;
+
+        /// <summary>W01a - Soma dos valores líquidos dos produtos e serviços.</summary>
+        public decimal? vProdLiqTot
+        {
+            get => valorProdutoLiquidoTotal.Arredondar(2);
+            set => valorProdutoLiquidoTotal = value;
+        }
+        public bool ShouldSerializevProdLiqTot() => vProdLiqTot.HasValue;
 
         /// <summary>
         ///     W02 - Grupo Totais referentes ao ICMS
