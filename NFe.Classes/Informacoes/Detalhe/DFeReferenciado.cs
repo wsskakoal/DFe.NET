@@ -1,4 +1,4 @@
-/********************************************************************************/
+﻿/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -45,6 +45,16 @@ namespace NFe.Classes.Informacoes.Detalhe
         /// </summary>
         public int? nItem { get; set; }
         
+        /// <summary>VC04 - Tributo estornado na perda. 1 IBS/CBS, 2 ICMS, 3 ambos.</summary>
+        public int? indRefPerda { get; set; }
+
+        public bool ShouldSerializeindRefPerda() => indRefPerda.HasValue;
         public bool ShouldSerializenItem() => nItem.HasValue;
+    }
+
+    /// <summary>VD02 - Referência à NF-e de antecipação que se aplica ao item.</summary>
+    public class ReferenciaAntecipacaoItem
+    {
+        public string refNFe { get; set; }
     }
 }

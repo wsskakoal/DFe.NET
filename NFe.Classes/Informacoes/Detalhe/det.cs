@@ -30,6 +30,8 @@
 /* http://www.zeusautomacao.com.br/                                             */
 /* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
 /********************************************************************************/
+using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Serialization;
 using NFe.Classes.Informacoes.Detalhe.Observacao;
 using NFe.Classes.Informacoes.Detalhe.Tributacao;
@@ -84,7 +86,30 @@ namespace NFe.Classes.Informacoes.Detalhe
         /// <summary>
         ///     VC01 - Documento Fiscal Eletrônico Referenciado
         /// </summary>
-        public DFeReferenciado DFeReferenciado { get; set; }
+        [XmlElement("DFeReferenciado")]
+        public List<DFeReferenciado> DocumentosReferenciados { get; set; } = new List<DFeReferenciado>();
+
+        /// <summary>Acesso à primeira referência mantido para aplicações compiladas com o leiaute anterior.</summary>
+        [XmlIgnore]
+        public DFeReferenciado DFeReferenciado
+        {
+            get => DocumentosReferenciados?.FirstOrDefault();
+            set
+            {
+                if (value == null)
+                    DocumentosReferenciados?.Clear();
+                else if (DocumentosReferenciados != null && DocumentosReferenciados.Count != 0)
+                    DocumentosReferenciados[0] = value;
+                else
+                    DocumentosReferenciados = new List<DFeReferenciado> { value };
+            }
+        }
+
+        /// <summary>VD01 - Notas de antecipação referenciadas neste item.</summary>
+        [XmlArray("gPagAntecipado"), XmlArrayItem("gRefNFe")]
+        public List<ReferenciaAntecipacaoItem> gPagAntecipado { get; set; }
+
+        public bool ShouldSerializegPagAntecipado() => gPagAntecipado != null && gPagAntecipado.Count != 0;
 
         public bool ShouldSerializevItem() => vItem.HasValue;
     }
