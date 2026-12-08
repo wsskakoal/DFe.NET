@@ -34,4 +34,22 @@ public class ReferenciasPl010iTestes
         relido.gPagAntecipado.Clear();
         Assert.AreEqual(0, XElement.Parse(SchemaTesteAuxiliar.Serializar(relido)).Elements().Count());
     }
+    [TestMethod]
+    public void ObservacoesDoItemUsamNamespaceFiscalEAtributoXCampo()
+    {
+        var item = new det
+        {
+            obsItem = new()
+            {
+                obsCont = new() { xCampo = "PRECOCOMERCIAL", xTexto = "7.12345" },
+                obsFisco = new() { xCampo = "FISCO", xTexto = "Texto" }
+            }
+        };
+        XNamespace n = SchemaTesteAuxiliar.NamespaceNFe;
+        var xml = XElement.Parse(SchemaTesteAuxiliar.Serializar(item));
+        var observacoes = xml.Element(n + "obsItem")!;
+        Assert.AreEqual("PRECOCOMERCIAL", observacoes.Element(n + "obsCont")!.Attribute("xCampo")!.Value);
+        Assert.AreEqual("FISCO", observacoes.Element(n + "obsFisco")!.Attribute("xCampo")!.Value);
+        Assert.AreEqual("7.12345", SchemaTesteAuxiliar.Desserializar<det>(xml.ToString()).obsItem.obsCont.xTexto);
+    }
 }
