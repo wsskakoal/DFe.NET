@@ -52,4 +52,15 @@ public class ReferenciasPl010iTestes
         Assert.AreEqual("FISCO", observacoes.Element(n + "obsFisco")!.Attribute("xCampo")!.Value);
         Assert.AreEqual("7.12345", SchemaTesteAuxiliar.Desserializar<det>(xml.ToString()).obsItem.obsCont.xTexto);
     }
+    [TestMethod]
+    public void DataDaPerdaEOpcionalESerializaSomenteAData()
+    {
+        var grupo = new global::NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIbsCbs.gEstornoCred();
+        XNamespace ns = SchemaTesteAuxiliar.NamespaceNFe;
+        Assert.IsNull(XElement.Parse(SchemaTesteAuxiliar.Serializar(grupo)).Element(ns + "dPerda"));
+        grupo.dPerda = new DateTime(2027, 3, 17);
+        var xml = SchemaTesteAuxiliar.Serializar(grupo);
+        Assert.AreEqual("2027-03-17", XElement.Parse(xml).Element(ns + "dPerda")!.Value);
+        Assert.AreEqual(grupo.dPerda, SchemaTesteAuxiliar.Desserializar<global::NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIbsCbs.gEstornoCred>(xml).dPerda);
+    }
 }

@@ -1,4 +1,4 @@
-/********************************************************************************/
+﻿/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -31,6 +31,9 @@
 /* Rua Comendador Francisco josé da Cunha, 111 - Itabaiana - SE - 49500-000     */
 /********************************************************************************/
 
+using System;
+using System.Xml.Serialization;
+
 namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIbsCbs
 {
     public class gEstornoCred
@@ -55,5 +58,10 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Compartilhado.InformacoesIb
             get => _vCBSEstCred.Arredondar(2);
             set => _vCBSEstCred = value;
         }
+        /// <summary>UB118a - Data da perda em estoque informada na NF-e.</summary>
+        [XmlElement(DataType = "date")]
+        public DateTime? dPerda { get; set; }
+
+        public bool ShouldSerializedPerda() => dPerda.HasValue;
     }
 }
