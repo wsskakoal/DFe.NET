@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -87,6 +87,7 @@ namespace NFe.Classes.Informacoes.Detalhe.Tributacao.Estadual
         [XmlElement("ICMSSN202", typeof (ICMSSN202))]
         [XmlElement("ICMSSN500", typeof (ICMSSN500))]
         [XmlElement("ICMSSN900", typeof (ICMSSN900))]
+        [XmlElement("ICMSPrevistoPagtoAntecip", typeof(ICMSPrevistoPagtoAntecip))]
         public ICMSBasico TipoICMS { get; set; }
     }
 }

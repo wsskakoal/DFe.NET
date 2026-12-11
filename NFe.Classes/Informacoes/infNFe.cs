@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -138,6 +138,10 @@ namespace NFe.Classes.Informacoes
         ///     YB01 - Grupo de Informações do Intermediador da Transação 
         /// </summary>
         public infIntermed infIntermed { get; set; }
+
+        [XmlArray("gPgtoVinc"), XmlArrayItem("gPgto")]
+        public List<Pagamento.gPgtoVincItem> gPgtoVinc { get; set; }
+        public bool ShouldSerializegPgtoVinc() => gPgtoVinc != null && gPgtoVinc.Count != 0;
 
         /// <summary>
         ///     Z01 - Grupo de Informações Adicionais

@@ -1,4 +1,4 @@
-﻿/********************************************************************************/
+/********************************************************************************/
 /* Projeto: Biblioteca ZeusNFe                                                  */
 /* Biblioteca C# para emissão de Nota Fiscal Eletrônica - NFe e Nota Fiscal de  */
 /* Consumidor Eletrônica - NFC-e (http://www.nfe.fazenda.gov.br)                */
@@ -130,6 +130,9 @@ namespace NFe.Classes.Informacoes.Emitente
         ///     C21 - Código de Regime Tributário
         /// </summary>
         public CRT CRT { get; set; }
+
+        /// <summary>C21a - Regime de apuração do IBS/CBS informado pelo emitente.</summary>
+        public string tpRegimeIBSCBS { get; set; }
 
         /// <summary>
         ///     C22 - Inscrição do emitente na Suframa
